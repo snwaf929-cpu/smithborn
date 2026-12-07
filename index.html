@@ -5800,10 +5800,10 @@ LOCS.basalt = {
 };
 
 // ==== m_scenes.js ====
-// Smithborn: Metals: the scenes. Frostite's armor and sword at work, and for each metal where its ore is found and how it
+// Smithborn: Metals: the scenes. Each metal's gear at work, where its ore is found and how it
 // is mined, and how its gear is made (furnace, crafting table, smithing table). Numbers are Metals 1.3.0's (its full
-// guide and its code: MetalEffects, MetalSet), and the blocks, items and screens are the real textures. The other three
-// metals' full-set scenes went with their full-set bonuses in 1.3.0.
+// guide and its code: MetalEffects, MetalSet), and the blocks, items and screens are the real textures. Each metal's
+// first scene shows its 1.3.0 gear at work (the 1.2.0 ones showed full-set bonuses that are gone).
 
 // ---- the metals' colors (each metal's 8-color ramp, from its textures) ----
 const MRAMP = {
@@ -6077,6 +6077,129 @@ function frostiteSetScenario() {
       snowHit(A, t, 1.67); snowHit(A, t, 3.57); snowHit(B, t, 4.77); snowHit(B, t, 6.67);
       for (const [a, b] of shots) if (t >= a && t < b) { const from = torso(S, a), to = torso(player, b), u = prog(t, a, b), p = arc(from, to, u, 4), d = arcDir(from, to, u, 4); drawArrow(p[0], p[1], d[0], d[1]); }
       for (const f of [A, B, S, player]) drawLabels(f, t);
+    },
+  };
+}
+
+// ================= Cinnabar: it hits harder, but it's brittle: arrows hurt more and it gets pushed further =================
+function cinnabarSetScenario() {
+  const player = { x: -4.2, z: 0.8, kind: 'p_cinnabar', weapon: 'sword', weaponTint: () => metTint('cinnabar'), swings: [0.5, 2.6, 8.15], hits: [5.42, 6.9], labels: [], restAng: -0.25 };
+  // no knockback resistance: the brute's hit throws it back further than netherite would be
+  player.keys = [[6.9, -6.6, 0.8, 0.45], [7.55, -4.4, 0.8, 0.55, true, true]];
+  player.hops = [[6.9, 0.45, 0.9]];
+  const A = { id: 1, x: -2.5, z: 0.8, kind: 'wither', hits: [0.55, 2.65], labels: [], die: 2.7 };
+  A.keys = [[0.55, -1.6, 0.8, 0.3], [1.3, -2.5, 0.8, 1.0, true, true]];
+  const D = { id: 2, x: 14, z: 0.6, kind: 'brute', hits: [8.2], labels: [] };
+  D.keys = [[3.3, -2.9, 0.7, 3.4, true, true], [8.2, -1.6, 0.6, 0.4]];
+  const Sk = { id: 3, x: 3.2, z: -2.6, kind: 'skeleton', hits: [], labels: [] };
+  const shot = [4.95, 5.42];
+  A.labels.push([0.6, '10.4', MLABEL('cinnabar')], [2.7, '10.4', MLABEL('cinnabar')]);
+  D.labels.push([8.25, '10.4', MLABEL('cinnabar')]);
+  player.labels.push([5.46, 'ARROW +20%', C('ff5555'), 0, false, 1.2], [6.95, 'PUSHED FURTHER', C('ff5555'), 0, false, 1.2]);
+  return {
+    ev: { shot },
+    theme: 'basalt', horizon: 30, cam: [128, 80, 10], line2: 'FOUR CINNABAR PIECES, CINNABAR SWORD',
+    foot() { metFoot('cinnabar_chestplate', 'HITS HARDER, BUT BRITTLE'); },
+    overlay(t) { if (t < 4.6) metCard(t, 1.0, 'CINNABAR SWORD', 'f46e5c', [['DAMAGE', '9', 'ff9a88'], ['NETHERITE', '8'], ['4 PIECES', '+16%', 'ff9a88'], ['A HIT', '10.4', 'ff9a88']]); },
+    draw(t) {
+      drawWorld(t, [A, D, Sk], [{ z: player.z, fn: () => drawPlayer(player, t) }, { z: Sk.z + 0.01, fn: () => blit(WPN.bow, P(Sk.x, Sk.z)[0] - 6, P(Sk.x, Sk.z)[1] - 9, { px: 2, py: 5.5, flip: true }) }]);
+      if (t >= shot[0] && t < shot[1]) { const from = torso(Sk, shot[0]), to = torso(player, shot[1]), u = prog(t, shot[0], shot[1]), p = arc(from, to, u, 4), d = arcDir(from, to, u, 4); drawArrow(p[0], p[1], d[0], d[1]); }
+      for (const f of [A, D, Sk, player]) drawLabels(f, t);
+    },
+  };
+}
+
+// ================= Galena: the same hits as netherite, less damage and less push, but a slower walk =================
+function galenaSetScenario() {
+  const sides = [{ ox: 64, kind: 'p_netherite', name: 'NETHERITE', taken: '-2.8', push: 1.2, walk: 4.3, gal: false },
+    { ox: 192, kind: 'p_galena', name: 'FOUR GALENA PIECES', taken: '-2.0', push: 0.8, walk: 3.6, gal: true }];
+  const hitsAt = [1.2, 3.4], walkT = 6.0;
+  for (const s of sides) {
+    const p = s.player = { x: 0, z: 0.6, kind: s.kind, hits: hitsAt.slice(), labels: [] };
+    p.keys = [[hitsAt[0], s.push, 0.6, 0.35], [2.1, 0, 0.6, 0.6, true, true], [hitsAt[1], s.push, 0.6, 0.35], [4.3, 0, 0.6, 0.6, true, true],
+      [walkT, s.walk, 0.6, 1.0, true, true]];
+    p.labels.push([hitsAt[0] + 0.02, s.taken, C('ff5555')], [hitsAt[1] + 0.02, s.taken, C('ff5555')]);
+    if (s.gal) p.labels.push([walkT + 0.6, '16% SLOWER', C('ff5555'), 0, false, 1.6]);
+    s.zm = { id: 1, x: -6.5, z: 0.6, kind: 'zombie', hits: [], labels: [] };
+    s.zm.keys = [[0.1, -1.4, 0.6, 0.9, true, true], [2.2, -1.4, 0.6, 0.1], [walkT + 0.2, -0.4, 0.6, 1.4, true, true]];
+  }
+  return {
+    ev: { hitsAt, walkT },
+    theme: 'deepdark', horizon: 34, cam: [128, 80, 10], line2: 'THE SAME 10-DAMAGE HIT ON EACH',
+    foot() { metFoot('galena_chestplate', 'TAKES LESS, PUSHED LESS, BUT SLOWER'); },
+    draw(t) {
+      rect(127, 22 + TP, 2, H - 22 - TP - 14, C('05080a'));
+      for (const s of sides) {
+        setCam(s.ox, 80, 10);
+        drawWorld(t, [s.zm, s.player], []);
+        // the zombie's arm swinging in
+        for (const h of hitsAt) { const u = t - h; if (u < -0.12 || u > 0.1) continue; const [x, y] = torso(s.zm, t); line(x + 5, y - 2, x + 9, y - 1, C('5f9447')); }
+        drawLabels(s.player, t);
+        const c = s.gal ? MRAMP.galena[6] : K.lgrey;
+        textC(s.name, s.ox, 24 + TP, c);
+        if (t >= 8.2) textC('CHESTPLATE LASTS ' + (s.gal ? '1184' : '592'), s.ox, H - 30, s.gal ? MRAMP.galena[6] : K.lgrey);
+      }
+      setCam(128, 80, 10);
+    },
+  };
+}
+
+// ================= Amberite: it swings faster and adds a heart, but explosions hurt it more, wear it and set it alight =================
+// a lit TNT block: red sides, its white band, and the white flash of a primed one
+function tntAt(sx, sy, lit) {
+  const red = lit ? K.white : C('d23a22'), dark = lit ? K.white : C('8e1f12');
+  rect(sx - 5, sy - 10, 10, 10, red);
+  rect(sx - 5, sy - 10, 10, 1, dark); rect(sx - 5, sy - 1, 10, 1, dark);
+  rect(sx - 5, sy - 7, 10, 4, lit ? K.white : C('ece8e0'));
+  for (const dx of [-3, -1, 1, 3]) rect(sx + dx, sy - 6, 1, 2, lit ? K.lgrey : K.black);
+  rect(sx - 1, sy - 12, 2, 2, K.dgrey);
+}
+// a blast: a white flash, a ring of fire, embers and smoke rolling up
+function blastAt(t, T, x, y) {
+  const u = t - T;
+  if (u < 0 || u > 1.4) return;
+  if (u < 0.12) disc(x, y, 12 - u * 60, K.white);
+  if (u < 0.4) { ring(x, y, 4 + easeOut(u / 0.4) * 26, FIRE[1], 1 - u / 0.4); ring(x, y, 3 + easeOut(u / 0.4) * 20, FIRE[2], 0.8 - u / 0.5); }
+  burst(t, T, x, y, { n: 26, speed: 60, life: 0.7, g: 40, colors: [K.white, FIRE[0], FIRE[1], FIRE[2], FIRE[3]], seed: 41, big: true });
+  for (let i = 0; i < 10; i++) {
+    const th = hash(i, 17) * Math.PI * 2, r = 5 + u * 20 * (0.6 + hash(i, 5) * 0.6);
+    disc(x + Math.cos(th) * r, y + Math.sin(th) * r * 0.5 - u * 16, 3 + u * 3, i % 2 ? K.grey : K.lgrey, 0.9 * (1 - prog(u, 0.25, 1.4)));
+  }
+}
+function amberiteSetScenario() {
+  const swings = [0.95, 1.43, 1.9]; // 2.1 a second
+  const player = { x: -3.2, z: 0.5, kind: 'p_amberite', weapon: 'sword', weaponTint: () => metTint('amberite'), swings, hits: [], labels: [], restAng: -0.25 };
+  const Z = { id: 1, x: 6.5, z: 0.5, kind: 'husk', hits: swings.map(s => s + 0.05), labels: [], die: 1.97 };
+  Z.keys = [[0, -1.6, 0.5, 0.9, true, true], [1.0, -0.9, 0.5, 0.15], [1.2, -1.5, 0.5, 0.2, true, true], [1.48, -0.8, 0.5, 0.15], [1.65, -1.4, 0.5, 0.2, true, true]];
+  swings.forEach(s => Z.labels.push([s + 0.06, '8', K.white]));
+  const tntT = 4.2, boomT = 6.0, tx = -0.8, tz = 1.4;
+  player.hits = [boomT, boomT + 1, boomT + 2, boomT + 3];
+  player.keys = [[boomT, -5.6, 0.5, 0.4]];
+  player.hops = [[boomT, 0.4, 0.8]];
+  player.labels.push([boomT + 0.05, 'EXPLOSION +24%', C('ff5555'), 0, false, 1.4], [boomT + 1.5, '-5 DURABILITY', C('ff5555'), 0, false, 1.3],
+    [boomT + 2.9, 'ON FIRE 3 S', C('ff5555'), 0, false, 1.1]);
+  const hpAt = t => t < boomT ? 22 : 13 - Math.min(3, Math.floor(t - boomT));
+  return {
+    ev: { swings, tntT, boomT },
+    theme: 'badlands', horizon: 30, cam: [128, 80, 10], line2: 'FOUR AMBERITE PIECES, AMBERITE SWORD',
+    foot() { metFoot('amberite_chestplate', 'FASTER SWINGS, +1 HEART, BUT EXPLOSIONS HURT'); },
+    overlay(t) {
+      // eleven hearts: four pieces add one (22 health)
+      const hp = hpAt(t), flash = t >= boomT && t < boomT + 0.3 && Math.floor(t * 20) % 2 === 0;
+      for (let i = 0; i < 11; i++) {
+        const hx = 84 + i * 8, hy = H - 24;
+        metBlit('heart_container', hx, hy, flash ? { remap: () => K.white } : {});
+        if (hp >= i * 2 + 2) metBlit('heart_full', hx, hy); else if (hp === i * 2 + 1) metBlit('heart_half', hx, hy);
+      }
+      if (t < 3.2) text('+1', 84 + 11 * 8 + 2, H - 23, MLABEL('amberite'));
+    },
+    draw(t) {
+      const [bx, by] = P(tx, tz);
+      drawWorld(t, [Z], [{ z: player.z, fn: () => drawPlayer(player, t) }, { z: tz, fn: () => { if (t >= tntT - 0.4 && t < boomT) { tntAt(bx, by, t >= tntT && Math.floor(t * 4) % 2 === 1); if (t >= tntT) textC('TNT', bx, by - 22, K.lgrey); } } }]);
+      blastAt(t, boomT, bx, by - 5);
+      // on fire for 3 seconds: flames from the feet to over the head, as the game draws a burning player
+      if (t >= boomT && t < boomT + 3) { const [x, y] = torso(player, t); for (let k = 0; k < 3; k++) tongue(x - 4 + k * 4, y + 11, 15 + (k % 2) * 6, 2, t, k * 3 + 5, 0.9); }
+      drawLabels(Z, t); drawLabels(player, t);
     },
   };
 }
@@ -11659,7 +11782,17 @@ const METALS = [
     dur: '15% less than netherite',
     ranges: [['Cinnabar sword and axe', 'Attack Damage', '-6% to +30%', '-12% to +24%']],
     tips: ['Hits harder than netherite', 'Mines faster than netherite', 'Cinnabar is brittle: projectiles hurt 5% more'],
-    variants: [],
+    variants: [
+      { id: 'set', label: 'Armor and sword', build: () => cinnabarSetScenario(), poster: 0.75,
+        events: () => [
+          [0, 'Four cinnabar pieces and a cinnabar sword, in the Nether\'s basalt deltas.'],
+          [0.55, 'A cinnabar sword hits for 9 (netherite 8), and each cinnabar piece adds 4%: 10.4 a hit.'],
+          [2.65, 'Two hits and the wither skeleton is down. With netherite it takes three.'],
+          [5.42, 'The weakness: an arrow hurts 20% more (5% for each cinnabar piece).'],
+          [6.9, 'And cinnabar has no knockback resistance: the brute\'s hit throws you further than netherite would.'],
+          [8.2, 'Back in, and 10.4 for the brute.'],
+        ] },
+    ],
   },
   {
     id: 'galena', key: 'galena', name: 'Galena', metal: true, color: '#acb2d6',
@@ -11673,7 +11806,18 @@ const METALS = [
     ranges: [['Galena armor', 'Knockback Resistance', '+3% to +9%', '0% to +9%']],
     rangeNote: 'So four perfect pieces reach 0.96, never quite 1.',
     tips: ['Lasts twice as long as netherite', 'Galena is heavy: you walk slower'],
-    variants: [],
+    variants: [
+      { id: 'set', label: 'Against netherite', build: () => galenaSetScenario(), poster: 1.3,
+        events: sc => [
+          [0, 'Left, four netherite pieces. Right, four galena pieces. A zombie hits each of them the same way.'],
+          [sc.ev.hitsAt[0], 'The same 10-damage hit: netherite takes 2.8, galena 2.0. Galena has 1 more armor point on each piece.'],
+          [sc.ev.hitsAt[0] + 0.5, 'And galena is pushed less: 0.15 knockback resistance a piece (netherite 0.1).'],
+          [sc.ev.hitsAt[1], 'Again: galena takes less and barely moves.'],
+          [sc.ev.walkT, 'Now both walk the same way for a second.'],
+          [sc.ev.walkT + 0.6, 'The weakness: galena is heavy, 4% slower a piece. Four pieces, 16% slower.'],
+          [8.2, 'And all galena gear lasts twice as long: a chestplate 1184, netherite\'s 592.'],
+        ] },
+    ],
   },
   {
     id: 'amberite', key: 'amberite', name: 'Amberite', metal: true, color: '#fcc856',
@@ -11686,7 +11830,18 @@ const METALS = [
     dur: '10% longer than netherite',
     ranges: [['Amberite gear', 'Durability', '-10% to +62%', '-30% to +60%'], ['Amberite sword and axe', 'Attack Speed', '-6% to +28%', '-12% to +24%']],
     tips: ['Swings faster than netherite', 'Reaches 1 block further', 'Amberite is soft: explosions hurt 6% more, wear it and set you on fire'],
-    variants: [],
+    variants: [
+      { id: 'set', label: 'Armor and sword', build: () => amberiteSetScenario(), poster: 6.1,
+        events: sc => [
+          [0, 'Four amberite pieces and an amberite sword, in the badlands. Four pieces add a heart: 11 hearts.'],
+          [sc.ev.swings[0], 'Amberite swords swing faster: 2.1 times a second (netherite 1.6).'],
+          [1.97, 'Three hits and the husk is down.'],
+          [sc.ev.tntT, 'A lit TNT.'],
+          [sc.ev.boomT, 'The weakness: the blast hurts 24% more (6% for each amberite piece).'],
+          [sc.ev.boomT + 1.5, 'Every explosion also takes 5 durability from each amberite piece, and from an amberite item in your hand.'],
+          [sc.ev.boomT + 2.9, 'And it sets you on fire: 0.75 s for each piece, 3 s with all four.'],
+        ] },
+    ],
   },
 ];
 // every metal also has where its ore is found and how its gear is made
