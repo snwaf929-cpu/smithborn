@@ -509,42 +509,24 @@ kbd { font: 600 11px/1 var(--f-display); background: var(--raise); padding: 2px 
 .met-hero h1 { display: flex; align-items: center; gap: 18px; text-shadow: 4px 4px 0 color-mix(in srgb, var(--metals) 30%, #000); }
 .met-hero h1 span { color: var(--metals); }
 .shot img.photo { image-rendering: auto; }
-.metals-t td, .vs-n td { vertical-align: middle; }
-.metals-t td:nth-child(n+3), .vs-n td:nth-child(n+2) { color: var(--muted); }
-.vs-n td.hot, .grid td.hot { color: #ffd86b; font-weight: 600; }
-.grid td.weak, .steps li.weak b { color: #ff8a7a; }
-.vs-n tr.neth td { color: var(--muted); }
+.grid td.hot { color: #ffd86b; font-weight: 600; }
+.grid td.weak { color: #ff8a7a; }
 .met-flow .ic { gap: 6px; }
 .met-flow .arrow { color: var(--muted); font: 600 22px/1 var(--f-display); }
 .met-flow .badge-n { font: 600 var(--t-sm)/1 var(--f-display); color: var(--ink); margin-left: -6px; }
 .met-guis { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 20px; }
 .met-sb { display: grid; gap: 16px; }
 @media (min-width: 900px) { .met-sb { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; } }
-.met-blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 20px; }
-.mb { display: grid; gap: 10px; padding: 16px; background: var(--panel); clip-path: var(--notch); }
-.mb > b { font: 600 var(--t-lg)/1 var(--f-display); color: var(--c); }
 .mb-row, .gear-grid { display: flex; flex-wrap: wrap; gap: 10px; }
 .mb-row > span, .gear-grid > span { display: grid; justify-items: center; gap: 4px; }
 .mb-row small, .gear-grid small { font-size: var(--t-xs); color: var(--muted); }
-/* every piece against netherite's: a slot to hover or tap, and the one tooltip it opens (Metals 1.3.0) */
-.gear-vs { display: grid; gap: 10px; margin-bottom: 14px; }
-.gv-row { display: grid; grid-template-columns: minmax(170px, 210px) 1fr; gap: 12px 18px; align-items: center; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--c); }
-.gv-name { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.gv-name > span:last-child { display: grid; gap: 2px; }
-.gv-name small { display: flex; align-items: center; gap: 6px; font-size: var(--t-xs); color: var(--muted); }
-.gv-gear { display: flex; flex-wrap: wrap; gap: 12px 10px; }
-@media (max-width: 720px) { .gv-row { grid-template-columns: 1fr; } }
+/* .gslot was Metals 1.3.0's piece to hover (gone with its grid); these rules still reach the gear pickers on other
+   pages, which are .gslot too, so they stay */
 .gslot { appearance: none; display: grid; justify-items: center; gap: 4px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: help; }
 .gslot small { font-size: var(--t-xs); color: var(--muted); }
 .gslot:hover .mcslot, .gslot:focus-visible .mcslot { outline-color: var(--c, var(--ab)); }
 .gslot:focus-visible { outline: none; }
-.c-buff { color: var(--buff); }
-.c-nerf { color: var(--nerf); }
-.vs-n td.cold, .grid td.cold { color: var(--nerf); font-weight: 600; }
-.gtip { position: fixed; z-index: 100; width: max-content; min-width: 230px; max-width: min(330px, calc(100vw - 16px)); padding: 9px 11px 10px; background: rgba(16, 0, 16, 0.96); border: 2px solid #2b0d6b; box-shadow: 0 0 0 1px #100010, 0 10px 28px rgba(0, 0, 0, 0.55); font: 500 var(--t-sm)/1.4 var(--f-body); color: var(--ink); pointer-events: none; }
-.gtip[hidden] { display: none; }
 .gt-name { display: block; font: 600 var(--t-md)/1.2 var(--f-display); color: var(--c, var(--ink)); }
-.gtip > small { display: flex; align-items: center; gap: 6px; margin: 3px 0 8px; font-size: var(--t-xs); color: var(--muted); }
 .gt-row { display: grid; grid-template-columns: 1fr auto 5.4em; gap: 10px; align-items: baseline; font-variant-numeric: tabular-nums; }
 .gt-row b { font-weight: 700; text-align: right; }
 .gt-row i { font-style: normal; text-align: right; font-size: var(--t-xs); color: var(--faint); }
@@ -553,9 +535,6 @@ kbd { font: 600 11px/1 var(--f-display); background: var(--raise); padding: 2px 
 .gt-notes { display: grid; gap: 3px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(80, 0, 255, 0.3); }
 .met-shots { display: grid; grid-template-columns: 1fr; gap: 20px; }
 @media (min-width: 900px) { .met-shots { grid-template-columns: 1fr 1fr; } }
-.ore-row { margin-bottom: 10px; }
-.note-line { margin-top: 10px; font-size: var(--t-sm); color: var(--muted); }
-.notes.tips li { font-family: var(--f-display); color: #aaa; }
 .cards.c4 { grid-template-columns: 1fr; }
 @media (min-width: 640px) { .cards.c4 { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1100px) { .cards.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -564,7 +543,6 @@ table.cmp td { color: var(--ink); font-weight: 500; }
 table.cmp td.dim { color: var(--muted); font-weight: 400; }
 table.cmp td.hot { color: #ffd86b; font-weight: 600; }
 .shot.wide-cap { max-width: 880px; }
-@media (max-width: 700px) { table.vs-n { min-width: 620px; } }
 
 /* ---- Smithborn: Metals in 3D (m3d.js): the sets on their ores, taken apart as you scroll, the ores, spawn one ---- */
 .m3-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
@@ -11864,17 +11842,7 @@ function metalCommands(a) {
       ['A husk to test on', '/summon minecraft:husk ~ ~ ~4 {PersistenceRequired:1b}']]],
   ];
 }
-const METAL_KIT = [
-  ['Test room (worlds with the test room data pack)', [['Build the Metals test room', '/function metals:showroom']]],
-  ['One ingot of each', MET_KEYS.map(m => [ITEM_NAME[m + '_ingot'], `/give @s smithborn_metals:${m}_ingot 9`])],
-  ['Each metal\'s sword', MET_KEYS.map(m => [ITEM_NAME[m + '_sword'], `/give @s smithborn_metals:${m}_sword`])],
-  ['To make gear', [['Smithing table', '/give @s minecraft:smithing_table'], ['Every Upgrade template', ...MET_KEYS.map(m => `/give @s smithborn_metals:${m}_upgrade_smithing_template 2`).slice(0, 1)],
-    ...MET_KEYS.slice(1).map(m => ['', `/give @s smithborn_metals:${m}_upgrade_smithing_template 2`]), ['A diamond sword', '/give @s minecraft:diamond_sword'], ['A netherite pickaxe', '/give @s minecraft:netherite_pickaxe']]],
-  ['Their homes', [['Frostite: icy mountains', '/locate biome minecraft:frozen_peaks'], ['Galena: the deep dark', '/locate biome minecraft:deep_dark'], ['Amberite: the badlands', '/locate biome minecraft:badlands']]],
-];
-
-// ---- the overview ----
-// ---- every piece against netherite's: hover, tap or focus a piece (Metals 1.3.0's numbers: its Metals.java and MetalEffects.java) ----
+// ---- every piece against netherite's (Metals 1.3.0's numbers: its Metals.java and MetalEffects.java), for the 3D callouts ----
 // netherite's hand items [attack damage, attacks a second] and armor [armor points, the durability its multiplier scales]
 const NETH_PIECE = {
   sword: [8, 1.6], axe: [10, 1.0], pickaxe: [6, 1.2], shovel: [6.5, 1.0], hoe: [1, 4.0],
@@ -11893,7 +11861,7 @@ const MET_NUM = {
 const ARMOR_KINDS = ['helmet', 'chestplate', 'leggings', 'boots'];
 const gtNum = v => String(+v.toFixed(2));
 // a piece's numbers against the netherite piece's ({ label, mine, d, cls }), then what it does that a number can't show
-// ({ good, s }): the tooltips and the 3D callouts (m3d.js) both read them
+// ({ good, s }): the 3D callouts (m3d.js) read them
 function pieceRows(m, g) {
   const x = Object.assign({}, NETH_NUM, MET_NUM[m]), n = NETH_NUM, P = NETH_PIECE[g], hand = g === 'sword' || g === 'axe', rows = [], notes = [];
   const row = (label, mine, theirs) => { const d = mine - theirs; rows.push({ label, mine, d, cls: Math.abs(d) < 1e-9 ? 'same' : d > 0 ? 'up' : 'down' }); };
@@ -11916,8 +11884,8 @@ function pieceRows(m, g) {
     if (g !== 'sword') row('Mining Speed', x.mine, n.mine);
     row('Durability', x.tdur, n.tdur);
     if (x.wslow && hand) note(true, `Hits slow what they strike for ${x.wslow} s`);
-    if (x.fortune && g !== 'sword') note(true, `Mines with ${x.fortune} more level of Fortune`);
-    if (x.reach && g !== 'sword') note(true, `Reaches ${x.reach} block further`);
+    if (x.fortune && g !== 'sword') note(true, `Mines with ${x.fortune} more level of Fortune: III works as ${['IV', 'V'][x.fortune - 1]}`);
+    if (x.reach && g !== 'sword') note(true, `Reaches ${x.reach} block further (${4.5 + x.reach} blocks)`);
     if (x.fire) note(false, 'Fire wears it while you hold it');
     if (x.boom) note(false, 'Explosions wear it while you hold it');
   }
@@ -11925,50 +11893,14 @@ function pieceRows(m, g) {
 }
 const gtRow = r => `<span class="gt-row ${r.cls}"><span>${r.label}</span><b>${gtNum(r.mine)}</b><i>${r.cls === 'same' ? 'same' : (r.d > 0 ? '▲ +' : '▼ −') + gtNum(Math.abs(r.d))}</i></span>`;
 const gtNote = n => `<span class="gt-note ${n.good ? 'up' : 'down'}">${n.good ? '▲' : '▼'} ${esc(n.s)}</span>`;
-// the tooltip of one piece: its numbers against the netherite piece's, then what it does that a number can't show
-function pieceTip(m, g) {
-  const { rows, notes } = pieceRows(m, g), neth = 'netherite_' + g;
-  return `<b class="gt-name">${esc(ITEM_NAME[m + '_' + g])}</b><small>${itemPic(neth) ? icon(neth, 'xs') : ''}Against the ${esc(ITEM_NAME[neth] || 'Netherite ' + cap(g))}</small>${rows.map(gtRow).join('')}${notes.length ? `<span class="gt-notes">${notes.map(gtNote).join('')}</span>` : ''}`;
-}
-// a piece to hover: the game's slot, without the browser's own title tooltip
-const gearSlot = (m, g) => `<button type="button" class="gslot" data-gt="${m}:${g}" aria-label="${esc(ITEM_NAME[m + '_' + g])}, against netherite's"><span class="mcslot"><span class="it" style="background-image:${sbUrl(itemPic(m + '_' + g))}"></span></span><small>${cap(g)}</small></button>`;
-// one tooltip for the whole page, placed by the piece and kept on screen: a mouse shows it while over the piece, a tap or
-// the keyboard until you go somewhere else
-let gtEl = null, gtOn = null;
-function gtShow(el) {
-  const [m, g] = el.dataset.gt.split(':'), a = METALS.find(y => y.key === m);
-  if (!gtEl) { gtEl = document.createElement('div'); gtEl.id = 'gtip'; gtEl.className = 'gtip'; gtEl.setAttribute('role', 'tooltip'); document.body.appendChild(gtEl); }
-  if (gtOn && gtOn !== el) gtOn.removeAttribute('aria-describedby');
-  gtEl.innerHTML = pieceTip(m, g);
-  gtEl.style.setProperty('--c', a ? a.color : 'var(--ink)');
-  gtEl.hidden = false; gtOn = el; el.setAttribute('aria-describedby', 'gtip');
-  gtPlace();
-}
-// above the piece if there's room, else below it, and always inside the window
-function gtPlace() {
-  const r = gtOn.getBoundingClientRect(), w = gtEl.offsetWidth, h = gtEl.offsetHeight, pad = 8;
-  gtEl.style.left = Math.max(pad, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - pad)) + 'px';
-  gtEl.style.top = (r.top - h - 8 >= pad ? r.top - h - 8 : Math.min(r.bottom + 8, innerHeight - h - pad)) + 'px';
-}
-function gtHide() { if (gtEl) gtEl.hidden = true; if (gtOn) gtOn.removeAttribute('aria-describedby'); gtOn = null; }
-const gtAt = e => e.target instanceof Element ? e.target.closest('[data-gt]') : null;
-document.addEventListener('pointerover', e => { const el = gtAt(e); if (el) gtShow(el); });
-document.addEventListener('pointerout', e => { const el = gtAt(e); if (el && e.pointerType !== 'touch' && !el.contains(e.relatedTarget) && document.activeElement !== el) gtHide(); });
-document.addEventListener('pointerdown', e => { if (gtOn && !gtAt(e)) gtHide(); });
-document.addEventListener('focusin', e => { const el = gtAt(e); if (el) gtShow(el); });
-document.addEventListener('focusout', e => { if (gtOn && gtAt(e)) gtHide(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && gtOn) gtHide(); });
-// it follows its piece when the page moves (a phone nudges it on a tap), and goes once the piece is off screen
-addEventListener('scroll', () => { if (!gtOn) return; const r = gtOn.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) gtHide(); else gtPlace(); }, { passive: true });
-addEventListener('resize', () => { if (gtOn) gtPlace(); });
-addEventListener('hashchange', gtHide);
-const toolCls = (a, k) => a.tool.hot.includes(k) ? ' class="hot"' : (a.tool.cold || []).includes(k) ? ' class="cold"' : '';
 const NETH = { sword: '8, 1.6/s', axe: '10, 1.0/s', dur: '2031', speed: '9' };
 function showMetalsHome() {
   S.ab = null; S.sc = null; stage = null;
   document.documentElement.style.setProperty('--ab', 'var(--metals)');
   document.title = 'Smithborn: Metals';
   const scenes = METALS.reduce((n, a) => n + a.variants.length, 0);
+  // The 3D parts show each set and its numbers against netherite, the ores, and every command; below them only what
+  // they don't: the metals at work, how the gear is made, and what Smithborn adds
   $('#view').innerHTML = `
   ${m3HeroHtml()}
   ${m3StoryHtml(METALS)}
@@ -11980,8 +11912,7 @@ function showMetalsHome() {
       <p class="eyebrow">In motion</p>
       <h2 id="h-work">Each metal at work</h2>
       <p class="lede">Each set in a fight, where its ore is found, and how its gear is made: ${scenes} scenes of pixel art, 10 seconds each.</p>
-      <div class="cta"><a class="btn" href="#frostite">Watch Frostite</a><button type="button" class="btn ghost" id="to-four">See all four</button></div>
-      <p class="fine">All of it rolls stats and reforges with Smithborn like vanilla gear. Needs Smithborn 1.14.1 or newer.</p>
+      <div class="cta"><a class="btn" href="#frostite">Watch Frostite</a></div>
     </div>
     <figure class="showcase">
       <div class="screen-frame"><a class="show-screen" id="show-link" href="#frostite">
@@ -11992,32 +11923,9 @@ function showMetalsHome() {
     </figure>
   </section>
 
-  <section aria-labelledby="h-four" id="four">
-    <div class="sec-head"><h2 id="h-four">The four metals</h2><p>Hover a card to play it. Click to open it.</p></div>
-    <div class="cards c4">${METALS.map(a => `
-      <a class="card" href="#${a.id}" style="--c:${a.color}">
-        <span class="card-shot"><canvas class="poster" width="256" height="160" data-id="${a.id}" aria-hidden="true"></canvas><span class="play-hint">Playing</span></span>
-        <span class="card-body">
-          <span class="card-top">${metPic(a)}<b>${esc(a.name)}</b><span class="chip">${esc(a.where)}</span></span>
-          <span class="card-hook">${esc(a.hook)}</span>
-          <span class="card-meta"><span>${icon(a.ores[0], 'xs')} ${esc(a.height)}</span><span>Better at <b>${esc(a.better.split(',')[0].toLowerCase())}</b></span></span>
-        </span>
-      </a>`).join('')}
-    </div>
-  </section>
-
-  <section aria-labelledby="h-glance">
-    <div class="sec-head"><h2 id="h-glance">At a glance</h2><p>Each one against netherite.</p></div>
-    <div class="scroll"><table class="grid metals-t">
-      <thead><tr><th>Metal</th><th>Found</th><th>Sword and tools</th><th>Armor (per piece)</th><th>Its gear lasts</th><th>Weakness (per piece)</th></tr></thead>
-      <tbody>${METALS.map(a => `<tr style="--c:${a.color}"><td><a class="fg-name tlink" href="#${a.id}">${metPic(a, 'xs')}<b>${a.name}</b></a></td><td>${esc(a.where)}</td><td>${esc(a.tool.better)}</td><td>${esc(a.armor.short)}</td><td>${esc(cap(a.dur))}</td><td class="weak">${esc(a.armor.weakShort)}</td></tr>`).join('')}</tbody>
-    </table></div>
-  </section>
-
-  <section aria-labelledby="h-flow">
-    <div class="sec-head"><h2 id="h-flow">From ore to gear</h2><p>Made like netherite, after netherite.</p></div>
+  <section class="met-make" aria-labelledby="h-make">
+    <div class="sec-head"><h2 id="h-make">Make the gear</h2><p>From raw metal to gear, like netherite.</p></div>
     <ol class="flow-steps met-flow">
-      <li><div class="ic"><span class="ic-slot">${icon('netherite_pickaxe', 'lg')}</span><span class="arrow">›</span><span class="ic-slot">${icon('raw_frostite', 'lg')}</span></div><b>Mine the ore</b><span class="t">With a <b>netherite pickaxe</b> (or a metal one): a diamond pickaxe gets nothing. It drops raw metal; Fortune gives more, Silk Touch the ore.</span></li>
       <li><div class="ic"><span class="ic-slot">${icon('furnace', 'lg')}</span><span class="arrow">›</span><span class="ic-slot">${icon('frostite_shard', 'lg')}</span></div><b>Smelt it</b><span class="t">In a furnace or a blast furnace: each raw metal (or ore) gives a <b>shard</b> and 1 XP.</span></li>
       <li><div class="ic"><span class="ic-slot">${icon('frostite_shard', 'lg')}</span><span class="badge-n">9</span><span class="arrow">›</span><span class="ic-slot">${icon('frostite_ingot', 'lg')}</span></div><b>Nine shards, one ingot</b><span class="t">In a crafting table, one in every square. An ingot never turns back into shards.</span></li>
       <li><div class="ic"><span class="ic-slot">${icon('smithing_table', 'lg')}</span><span class="arrow">›</span><span class="ic-slot">${icon('frostite_sword', 'lg')}</span></div><b>Upgrade the gear</b><span class="t">In a smithing table: the metal's <b>Upgrade template</b>, diamond gear (or netherite, or another metal's) and the ingot. No crafting recipes.</span></li>
@@ -12026,41 +11934,13 @@ function showMetalsHome() {
       <figure class="recipe">${smithGui('cinnabar', 'diamond_chestplate')}<figcaption><b>Smithing table</b><span>Template, diamond gear, ingot. Gear with Smithborn stats <b>keeps them</b>.</span></figcaption></figure>
       <figure class="recipe">${furnaceGui('galena')}<figcaption><b>Furnace</b><span>10 s a shard (a blast furnace, 5 s).</span></figcaption></figure>
     </div>
-    <p class="fine">Going back works too: metal gear, a Netherite Ingot and a Netherite Upgrade template make netherite gear. 9 ingots make a storage block (a beacon base; the ingot pays a beacon), 9 raw metal a raw block, and both turn back into 9. Repair the gear with its ingot.</p>
-  </section>
-
-  <section aria-labelledby="h-temp">
-    <div class="sec-head"><h2 id="h-temp">Upgrade templates</h2><p>Each metal has its own, used like the Netherite Upgrade.</p></div>
+    <div class="sec-head met-sub"><h3>Upgrade templates</h3><p>Each metal has its own, used like the Netherite Upgrade.</p></div>
     <div class="scroll"><table class="grid">
       <thead><tr><th>Template</th><th>Your first one</th><th>Chance</th><th>Copy it with</th></tr></thead>
       <tbody>${METALS.map(a => `<tr style="--c:${a.color}"><td><span class="cell-ic">${icon(a.key + '_upgrade_smithing_template', 'sm')}<b>${ITEM_NAME[a.key + '_upgrade_smithing_template']}</b></span></td><td>${a.template[0]}</td><td>${a.template[1] === 'every one' ? 'Every one' : a.template[1]}</td><td><span class="cell-ic">${icon(a.copy, 'sm')}${ITEM_NAME[a.copy]}</span></td></tr>`).join('')}</tbody>
     </table></div>
     <div class="recipes">${METALS.map(a => recipe(ITEM_NAME[a.key + '_upgrade_smithing_template'], copyGrid(a.key), a.key + '_upgrade_smithing_template', 2, 'One template in, two out.')).join('')}</div>
-  </section>
-
-  <section aria-labelledby="h-pieces" id="pieces">
-    <div class="sec-head"><h2 id="h-pieces">Every piece against netherite</h2><p>Hover or tap a piece: <b class="c-buff">▲ green</b> is better than netherite, <b class="c-nerf">▼ red</b> is worse.</p></div>
-    <div class="gear-vs">${METALS.map(a => `
-      <div class="gv-row" style="--c:${a.color}">
-        <a class="gv-name tlink" href="#${a.id}">${metPic(a)}<span><b>${esc(a.name)}</b><small>${icon(a.ores[0], 'xs')}${esc(a.where)}</small></span></a>
-        <div class="gv-gear">${GEAR_KINDS.map(g => gearSlot(a.key, g)).join('')}</div>
-      </div>`).join('')}
-    </div>
-  </section>
-
-  <section aria-labelledby="h-nn">
-    <div class="sec-head"><h2 id="h-nn">Against netherite</h2><p>Netherite's numbers, except where the metal differs: gold where it's better, red where it's worse.</p></div>
-    <div class="scroll"><table class="grid vs-n">
-      <thead><tr><th>Weapons and tools</th><th>Better at</th><th>Sword</th><th>Axe</th><th>Durability</th><th>Mining speed</th></tr></thead>
-      <tbody><tr class="neth"><td><span class="cell-ic">${icon('netherite_sword', 'sm')}Netherite</span></td><td class="dim">For comparison</td><td>${NETH.sword}</td><td>${NETH.axe}</td><td>${NETH.dur}</td><td>${NETH.speed}</td></tr>
-      ${METALS.map(a => `<tr style="--c:${a.color}"><td><span class="cell-ic">${icon(a.key + '_sword', 'sm')}<b>${a.name}</b></span></td><td>${esc(a.tool.better)}</td>${['sword', 'axe', 'dur', 'speed'].map(k => `<td${toolCls(a, k)}>${a.tool[k]}</td>`).join('')}</tr>`).join('')}</tbody>
-    </table></div>
-    <p class="fine">Every metal's sword and tools say what they do better in their tooltip, and count as swords, axes and tools everywhere, so vanilla enchantments work on them. Enchanting value 15, like netherite.</p>
-    <div class="scroll"><table class="grid vs-n">
-      <thead><tr><th>Armor</th><th>Better (per piece)</th><th>Weakness (per piece)</th></tr></thead>
-      <tbody><tr class="neth"><td><span class="cell-ic">${icon('netherite_chestplate', 'sm')}Netherite</span></td><td class="dim">Armor 3/8/6/3, toughness 3, knockback resistance 0.1, durability 407/592/555/481</td><td class="dim">None</td></tr>
-      ${METALS.map(a => `<tr style="--c:${a.color}"><td><span class="cell-ic">${icon(a.key + '_chestplate', 'sm')}<b>${a.name}</b></span></td><td>${esc(a.armor.better)}</td><td class="weak">${esc(a.armor.weak)}</td></tr>`).join('')}</tbody>
-    </table></div>
+    <p class="fine">Going back works too: metal gear, a Netherite Ingot and a Netherite Upgrade template make netherite gear. 9 ingots make a storage block (a beacon base; the ingot pays a beacon), 9 raw metal a raw block, and both turn back into 9; a diamond pickaxe or better mines the blocks. Repair the gear with its ingot. Every metal's sword and tools count as swords, axes and tools everywhere, so vanilla enchantments work on them (enchanting value 15, like netherite).</p>
   </section>
 
   <section aria-labelledby="h-sb">
@@ -12079,20 +11959,7 @@ function showMetalsHome() {
     <figure class="shot wide">${shotImg('masterwork', 'In game: an Enduring Cinnabar Sword, Masterwork, +40% attack damage, +1.2 attack knockback, +90% durability', 720, 600)}<figcaption>In game: a Masterwork cinnabar sword, 12.6 attack damage.</figcaption></figure>
   </section>
 
-  <section aria-labelledby="h-blocks">
-    <div class="sec-head"><h2 id="h-blocks">Ores and blocks</h2><p>Every one needs a diamond pickaxe at least; the ores need netherite.</p></div>
-    <div class="met-blocks">${METALS.map(a => `<div class="mb" style="--c:${a.color}"><b>${a.name}</b><div class="mb-row">${a.ores.concat(['raw_' + a.key + '_block', a.key + '_block']).map(k => `<span title="${esc(ITEM_NAME[k])}">${slotHtml(k)}<small>${esc(ITEM_NAME[k].replace(a.name, '').replace('Block of Raw', 'Raw block').replace('Block of', 'Block').trim() || 'Ore')}</small></span>`).join('')}</div></div>`).join('')}</div>
-    <figure class="shot wide-cap">${shotImg('four', 'In game: a mannequin in each full set, holding its sword and pickaxe, in front of the metals\' blocks', 960, 540)}<figcaption>In game: the four full sets, with their swords, pickaxes and blocks (the test room).</figcaption></figure>
-  </section>
-
-  <section aria-labelledby="h-kit">
-    <div class="sec-head"><h2 id="h-kit">Commands for testing</h2><p>Paste into chat in a creative or cheats-on world.</p></div>
-    ${cmdPanel(METAL_KIT)}
-    <div class="dl-row" data-dl><span class="lbl">Files</span><button type="button" class="btn" id="save-met-textures">Save the Metals textures (zip)</button><span class="dl-status" role="status" aria-live="polite"></span></div>
-  </section>
   ${addonSettingsPanel('metals')}`;
-  bindCards();
-  $('#to-four').addEventListener('click', () => $('#four').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }));
   $('#save-met-textures').addEventListener('click', saveMetTextures);
   addShow('show', METALS);
   dlVisibility();
@@ -12127,48 +11994,33 @@ function showMetal(a) {
 
   ${playerHtml(a)}
 
-  <div class="ab-grid">
-    <div>
-      <section aria-labelledby="h-tools"><h2 id="h-tools">Weapons and tools</h2>
-        <div class="scroll"><table class="grid cmp"><tbody>
-          <tr><th scope="row"></th><td class="dim">Netherite</td><td><b style="color:var(--ab)">${esc(N)}</b></td></tr>
-          ${[['Sword', 'sword'], ['Axe', 'axe'], ['Durability', 'dur'], ['Mining speed', 'speed']].map(([l, k]) => `<tr><th scope="row">${l}</th><td class="dim">${NETH[k]}</td><td${toolCls(a, k)}>${a.tool[k]}</td></tr>`).join('')}
-        </tbody></table></div>
-        <p class="note-line">${esc(a.tool.note)}</p>
-      </section>
-      <section aria-labelledby="h-armor"><h2 id="h-armor">Armor</h2>
-        <ol class="steps">
-          <li><p><b>Better.</b> ${esc(a.armor.better)}</p></li>
-          <li class="weak"><p><b>Weakness.</b> ${esc(a.armor.weak)}</p></li>
-        </ol>
-        <p class="fine">Otherwise netherite's numbers: armor 3/8/6/3, toughness 3 and knockback resistance 0.1 per piece, durability 407/592/555/481, enchanting value 15.</p>
-      </section>
-      <section aria-labelledby="h-sbm"><h2 id="h-sbm">With Smithborn</h2>
-        <div class="scroll"><table class="grid cmp"><tbody>${a.ranges.map(r => `<tr><th scope="row">${esc(r[0])}: ${esc(r[1])}</th><td class="hot">${esc(r[2])}</td><td class="dim">Other gear ${esc(r[3])}</td></tr>`).join('')}</tbody></table></div>
-        <ul class="notes"><li>Rolls stats when it's made, or keeps the stats of the gear it was made from.</li><li>Reforges at the Reforging Table with ${esc(ITEM_NAME[m + '_shard'])}s.</li>${a.rangeNote ? `<li>${esc(a.rangeNote)}</li>` : ''}</ul>
-      </section>
-      <section aria-labelledby="h-tips"><h2 id="h-tips">On the tooltips</h2><ul class="notes tips">${a.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>
-    </div>
-    <div>
-      <section aria-labelledby="h-find"><h2 id="h-find">Find it</h2>
-        <div class="fs-row ore-row">${a.ores.map(k => slotHtml(k)).join('')}<span class="arrow">›</span>${slotHtml('raw_' + m)}</div>
-        <p>${esc(a.whereLong)}</p>
-        <div class="scroll"><table class="grid cmp"><tbody><tr><th scope="row">Height</th><td>${esc(a.height)}</td></tr><tr><th scope="row">How much</th><td>${esc(a.amount)}</td></tr><tr><th scope="row">Mine it with</th><td>A netherite pickaxe, or a metal one</td></tr></tbody></table></div>
-      </section>
-      <section aria-labelledby="h-make"><h2 id="h-make">Make it</h2><ol class="get">
-        <li><h3><span>1</span>Smelt the raw metal</h3><div class="gui-wrap">${furnaceGui(m, 's2')}</div><p>A shard and 1 XP each, in a furnace or a blast furnace.</p></li>
-        <li><h3><span>2</span>Nine shards, one ingot</h3><div class="gui-wrap">${craftGui(ITEM_NAME[m + '_ingot'], Array(9).fill(m + '_shard'), m + '_ingot', 1, 's2')}</div></li>
-        <li><h3><span>3</span>Get its Upgrade template</h3><div class="fs-row">${slotHtml(m + '_upgrade_smithing_template')}</div><p>Your first one: ${esc(a.template[0])} (${a.template[1]}). Then copy it: 7 diamonds, the template and ${esc(ITEM_NAME[a.copy].toLowerCase())} make 2.</p><div class="gui-wrap">${craftGui(ITEM_NAME[m + '_upgrade_smithing_template'], copyGrid(m), m + '_upgrade_smithing_template', 2, 's2')}</div></li>
-        <li><h3><span>4</span>Upgrade diamond gear</h3><div class="gui-wrap">${smithGui(m, 'diamond_sword', 's2')}</div><p>In a smithing table: template, diamond gear (or netherite, or another metal's), ingot. Its Smithborn stats come along.</p></li>
-      </ol></section>
-      <section aria-labelledby="h-gear"><h2 id="h-gear">The gear</h2>
-        <div class="gear-grid">${GEAR_KINDS.map(g => gearSlot(m, g)).join('')}</div>
-        <p class="fine">Hover or tap a piece to see it against netherite's.</p>
-      </section>
-    </div>
-  </div>
-
   ${m3OresHtml([a])}
+
+  <section class="met-make met-page-make" aria-labelledby="h-make">
+    <div class="sec-head"><h2 id="h-make">Make it</h2><p>From raw ${esc(N.toLowerCase())} to gear, like netherite.</p></div>
+    <ol class="get">
+      <li><h3><span>1</span>Smelt the raw metal</h3><div class="gui-wrap">${furnaceGui(m, 's2')}</div><p>A shard and 1 XP each, in a furnace or a blast furnace.</p></li>
+      <li><h3><span>2</span>Nine shards, one ingot</h3><div class="gui-wrap">${craftGui(ITEM_NAME[m + '_ingot'], Array(9).fill(m + '_shard'), m + '_ingot', 1, 's2')}</div></li>
+      <li><h3><span>3</span>Get its Upgrade template</h3><div class="fs-row">${slotHtml(m + '_upgrade_smithing_template')}</div><p>Your first one: ${esc(a.template[0])} (${a.template[1]}). Then copy it: 7 diamonds, the template and ${esc(ITEM_NAME[a.copy].toLowerCase())} make 2.</p><div class="gui-wrap">${craftGui(ITEM_NAME[m + '_upgrade_smithing_template'], copyGrid(m), m + '_upgrade_smithing_template', 2, 's2')}</div></li>
+      <li><h3><span>4</span>Upgrade diamond gear</h3><div class="gui-wrap">${smithGui(m, 'diamond_sword', 's2')}</div><p>In a smithing table: template, diamond gear (or netherite, or another metal's), ingot. Its Smithborn stats come along.</p></li>
+    </ol>
+    <p class="fine">9 ingots make a ${esc(ITEM_NAME[m + '_block'])} (a beacon base; the ingot pays a beacon) and 9 raw ${esc(N.toLowerCase())} a ${esc(ITEM_NAME['raw_' + m + '_block'])}, and both turn back into 9 (a diamond pickaxe or better mines them). Repair its gear with the ingot, or make it netherite again with a Netherite Ingot and a Netherite Upgrade template. Its sword and tools count as swords, axes and tools everywhere, so vanilla enchantments work on all of it (enchanting value 15, like netherite).</p>
+  </section>
+
+  <section aria-labelledby="h-sbm">
+    <div class="sec-head"><h2 id="h-sbm">With Smithborn</h2><p>Its gear rolls and reforges like vanilla gear.</p></div>
+    <div class="met-sb">
+      <ul class="perks">
+        <li><span class="pk">${icon('reforging_table', 'sm')}</span><span><b>Rolls stats when it's made,</b> or keeps the stats of the gear it was made from.</span></li>
+        <li><span class="pk">${icon(m + '_shard', 'sm')}</span><span><b>Reforges with ${esc(ITEM_NAME[m + '_shard'])}s</b> at the Reforging Table; with Smithborn: Trades, the grindstone gives the gear back as shards.</span></li>
+        <li><span class="pk">${icon(m + '_ingot', 'sm')}</span><span><b>Some stats roll in its own range:</b></span></li>
+      </ul>
+      <div class="scroll"><table class="grid"><thead><tr><th>Gear</th><th>Stat</th><th>Range</th><th>Other gear</th></tr></thead>
+        <tbody>${a.ranges.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="hot">${esc(r[2])}</td><td class="dim">${esc(r[3])}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>
+    ${a.rangeNote ? `<p class="fine">${esc(a.rangeNote)}</p>` : ''}
+  </section>
 
   <section aria-labelledby="h-shots">
     <div class="sec-head"><h2 id="h-shots">In game</h2></div>
@@ -12181,11 +12033,6 @@ function showMetal(a) {
   </section>
 
   ${m3SpawnHtml([a])}
-
-  <section aria-labelledby="h-cmd">
-    <div class="sec-head"><h2 id="h-cmd">Test it in game</h2><p>Paste into chat in a creative or cheats-on world.</p></div>
-    ${cmdPanel(metalCommands(a))}
-  </section>
   ${pagerHtml(a, METALS, '#metals', 'All four', 'Other metals')}`;
   bindPlayer();
   m3Mount([a]);
@@ -12223,6 +12070,37 @@ function metalInfoText(a) {
 }
 
 // ==== m3d.js ====
+// The Metals pages' newer rules, in a style block of their own next to this code; the rest of their CSS is in the
+// page's stylesheet ("Smithborn: Metals" and "Smithborn: Metals in 3D")
+document.head.insertAdjacentHTML('beforeend', `<style id="metals-css">
+/* the hero's line on what the addon needs */
+.m3-hero-copy .fine { margin: 0 auto; color: #c9c2d9; text-shadow: 0 1px 10px rgb(0 0 0 / .75); }
+/* the story: on a metal's page, the whole set's words beside it as it comes apart; under them, what the cards leave out */
+.m3-pros.m3-pros-full { grid-template-columns: minmax(0, 1fr); }
+.m3-pros-full li { font-weight: 500; font-size: 13.5px; line-height: 1.45; }
+.m3-same { margin: 0; font-size: 12px; line-height: 1.45; color: #a49cb6; text-shadow: 0 1px 10px rgb(0 0 0 / .8); }
+@media (max-width: 859px), (max-aspect-ratio: 11/10), (max-height: 559px) {
+  .m3-pros.m3-pros-full { grid-template-columns: minmax(0, 1fr); }
+  .m3-pros-full li { font-size: 11.5px; line-height: 1.38; }
+  .m3-sc .m3-same { display: none; }
+}
+/* the ores: each one's ores, its drop and its blocks under its words; where to find it on its own page */
+.m3-family { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 4px 0 2px; }
+.m3-fam { display: inline-flex; align-items: center; gap: 7px; padding: 2px; }
+.m3-fam .arrow { color: var(--muted); font: 600 18px/1 var(--f-display); }
+.m3-ore-find { font-size: var(--t-sm); line-height: 1.5; color: #cfc8de; }
+.m3-ore-much { font-size: var(--t-sm); line-height: 1.5; color: var(--muted); }
+.m3-k { margin-right: 8px; font: 600 11px/1 var(--f-display); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+/* spawn one: the test room, the room it builds, and the files, under the metals' own commands */
+.m3-kit { display: grid; gap: 12px; margin-top: 4px; }
+.m3-room { display: grid; gap: 14px; align-items: center; }
+.m3-room .shot { margin: 0; max-width: 560px; }
+@media (min-width: 900px) { .m3-room { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); } }
+/* make the gear: the templates under the steps; on a metal's page its four steps two by two */
+.met-make .met-sub { margin-top: 14px; }
+.met-sub h3 { font: 600 var(--t-lg)/1.2 var(--f-display); color: var(--ink); }
+@media (min-width: 900px) { .met-page-make .get { grid-template-columns: repeat(2, minmax(0, 1fr)); } .met-page-make .get > li { align-content: start; } }
+</style>`);
 // The Metals pages in 3D: each metal's worn armor on a plain mannequin, taken apart as you scroll down, the four ores with
 // their particles, and the commands that put a set on a zombie or an armor stand. Drawn with WebGL by this file alone (no
 // library, nothing fetched). The pictures and timings are the addon's own (MET3D: Metals 1.3.0's worn armor, its glow
@@ -13624,12 +13502,34 @@ class M3Hero extends M3Stage {
 
 // ---- the story: each set comes apart as you scroll, its pieces against netherite's, then goes back together ----
 const M3_ORDER = ['helmet', 'chestplate', 'leggings', 'boots', 'sword'];
+// The sword's card speaks for every weapon and tool: the sword's and the axe's hits, the tools' mining speed, their
+// durability (one for all of them) and what they do (pieceRows of the sword, the axe and the pickaxe)
+function m3ToolRows(a) {
+  const s = pieceRows(a.key, 'sword'), x = pieceRows(a.key, 'axe'), p = pieceRows(a.key, 'pickaxe'), rows = [], notes = [];
+  const take = (from, label, as) => { const r = from.rows.find(r => r.label === label); if (r) rows.push(Object.assign({}, r, { label: as })); };
+  take(s, 'Attack Damage', 'Sword damage'); take(s, 'Attacks a second', 'Sword attacks a second');
+  take(x, 'Attack Damage', 'Axe damage'); take(x, 'Attacks a second', 'Axe attacks a second');
+  take(p, 'Mining Speed', 'Mining speed'); take(s, 'Durability', 'Durability');
+  for (const n of [...s.notes, ...x.notes, ...p.notes]) if (!notes.some(o => o.s === n.s)) notes.push(n);
+  notes.sort((p, q) => q.good - p.good); // what they do better first, as on the armor's cards
+  return { rows, notes };
+}
+const m3Piece = (a, g) => g === 'sword' ? Object.assign(m3ToolRows(a), { name: `${a.name} sword and tools` }) : Object.assign(pieceRows(a.key, g), { name: ITEM_NAME[a.key + '_' + g] });
 // a piece's callout: what differs from netherite's (this page's own numbers: pieceRows), and what it does
 function m3Callout(a, g, i) {
-  const { rows, notes } = pieceRows(a.key, g), shown = rows.filter(r => r.cls !== 'same');
-  return `<div class="m3-call" data-i="${i}" style="--c:${a.color}"><b class="gt-name">${esc(ITEM_NAME[a.key + '_' + g])}</b>${shown.map(gtRow).join('')}${notes.length ? `<span class="gt-notes">${notes.map(gtNote).join('')}</span>` : ''}</div>`;
+  const { rows, notes, name } = m3Piece(a, g), shown = rows.filter(r => r.cls !== 'same');
+  return `<div class="m3-call" data-i="${i}" style="--c:${a.color}"><b class="gt-name">${esc(name)}</b>${shown.map(gtRow).join('')}${notes.length ? `<span class="gt-notes">${notes.map(gtNote).join('')}</span>` : ''}</div>`;
 }
-const m3PieceText = (a, g) => { const { rows, notes } = pieceRows(a.key, g); return `${ITEM_NAME[a.key + '_' + g]}: ${rows.map(r => `${r.label} ${gtNum(r.mine)}${r.cls === 'same' ? ' (same as netherite)' : ` (${r.d > 0 ? '+' : '−'}${gtNum(Math.abs(r.d))})`}`).join(', ')}${notes.length ? '. ' + notes.map(n => n.s).join('. ') : ''}.`; };
+const m3PieceText = (a, g) => { const { rows, notes, name } = m3Piece(a, g); return `${name}: ${rows.map(r => `${r.label} ${gtNum(r.mine)}${r.cls === 'same' ? ' (same as netherite)' : ` (${r.d > 0 ? '+' : '−'}${gtNum(Math.abs(r.d))})`}`).join(', ')}${notes.length ? '. ' + notes.map(n => n.s).join('. ') : ''}.`; };
+// The whole set's words without each piece's numbers, which its cards show: "(helmet 4, chestplate 9, leggings 7,
+// boots 4: 24 in all, netherite 20)" keeps "(24 in all, netherite 20)", ": helmet 484, ... boots 572" goes
+const m3NoPieces = t => t.replace(/\(helmet \d+, chestplate \d+, leggings \d+, boots \d+: ([^)]*)\)/g, '($1)').replace(/:? \(?helmet \d+, chestplate \d+, leggings \d+, boots \d+\)?/g, '');
+const M3_SAME = 'Not on a card: the same as netherite (armor 3, 8, 6 and 3, toughness 3 and knockback resistance 1 a piece; sword 8, axe 10, mining speed 9).';
+// what the set does: each piece's short line on the overview, the whole set's on its own page
+const m3Pros = (a, one) => one
+  ? `<ul class="m3-pros m3-pros-full"><li class="up"><span>The set</span>${esc(m3NoPieces(a.armor.better))}</li><li class="down"><span>Weakness</span>${esc(m3NoPieces(a.armor.weak))}</li></ul>`
+  : `<ul class="m3-pros"><li class="up"><span>Each piece</span>${esc(a.armor.short)}</li><li class="down"><span>Weakness</span>${esc(a.armor.weakShort)}</li></ul>`;
+const m3ProsText = (a, one) => one ? `The set: ${m3NoPieces(a.armor.better)} Weakness: ${m3NoPieces(a.armor.weak)}` : `Each piece: ${a.armor.short}. Weakness: ${a.armor.weakShort}.`;
 class M3Story extends M3Stage {
   constructor(root, list) {
     super(root, root.querySelector('.m3-pin canvas'));
@@ -13694,7 +13594,7 @@ class M3Story extends M3Stage {
     let fillH = 0.66 + 0.14 * m3Smooth(e), oy = 0;
     if (narrow) {
       if (this.room == null) {
-        const c = this.copies[main.k], last = c && c.lastElementChild, cards = Math.max(...this.cardSz.map(z => z[1]));
+        const c = this.copies[main.k], last = c && [...c.children].reverse().find(x => x.offsetHeight), cards = Math.max(...this.cardSz.map(z => z[1]));
         const t0 = last ? c.parentElement.offsetTop + last.offsetTop + last.offsetHeight + 14 : h * 0.3, b0 = h - 66 - cards - 14;
         this.room = [t0, Math.max(t0 + h * 0.25, b0)];
       }
@@ -13858,6 +13758,7 @@ function m3HeroHtml() {
       <h1 id="h-metals"><span class="lh-mark" style="background-image:${sbUrl(MET.icon)}" aria-hidden="true"></span><span>Metals</span></h1>
       <p class="lede">Four new metals, each from its own corner of the world. Their gear is made <b>like netherite</b>, and each metal is <b>netherite with its own strengths and weaknesses</b>: the harder it is to get, the more it gives. Every armor bonus counts <b>each piece you wear</b>, so you can mix them.</p>
       <div class="cta"><button type="button" class="btn" data-m3-go=".m3-story">Take them apart</button><button type="button" class="btn ghost" data-m3-go=".m3-spawn">Spawn one in your world</button></div>
+      <p class="fine">Needs Smithborn 1.14.1 or newer.</p>
     </div>
     <div class="m3-tags">${METALS.map(a => `<a class="m3-tag" href="#${a.id}" style="--c:${a.color}"><b>${esc(a.name)}</b><small>${esc(a.where)}</small></a>`).join('')}</div>
     <p class="m3-drag" aria-hidden="true">Drag to turn them</p>
@@ -13869,7 +13770,7 @@ function m3StoryHtml(list) {
   if (REDUCED) return `<section class="m3-still" aria-labelledby="h-m3-story">
     <div class="sec-head"><h2 id="h-m3-story">${N > 1 ? 'Every set, taken apart' : 'The set, taken apart'}</h2><p>Each piece against netherite's.</p></div>
     ${list.map(a => `<div class="m3-still-row" style="--c:${a.color}"><div class="m3-still-view"><canvas class="m3-cv" aria-hidden="true"></canvas></div>
-      <div class="m3-still-copy"><p class="eyebrow">${esc(a.where)}</p><h3>${esc(a.name)}</h3><p>${esc(a.hook)}</p><div class="m3-still-calls">${M3_ORDER.map((g, i) => m3Callout(a, g, i)).join('')}</div></div></div>`).join('')}
+      <div class="m3-still-copy">${N > 1 ? `<p class="eyebrow">${esc(a.where)}</p><h3>${esc(a.name)}</h3><p>${esc(a.hook)}</p>` : m3Pros(a, true)}<p class="m3-same">${esc(M3_SAME)}</p><div class="m3-still-calls">${M3_ORDER.map((g, i) => m3Callout(a, g, i)).join('')}</div></div></div>`).join('')}
     ${m3Controls('The light in the scene')}
   </section>`;
   return `<section class="m3-story" aria-labelledby="h-m3-story" style="${m3Wide()};--n:${N}">
@@ -13879,8 +13780,8 @@ function m3StoryHtml(list) {
       <div class="m3-copies" aria-hidden="true">${list.map((a, k) => `<div class="m3-sc" style="--c:${a.color}">
         ${N > 1 ? `<p class="eyebrow"><span class="m3-n">${k + 1} / ${N}</span><span class="chip">${esc(a.where)}</span></p>
         <h3>${esc(a.name)}</h3><p class="m3-hook">${esc(a.hook)}</p>` : `<p class="eyebrow"><span class="chip">${esc(a.name)} set</span></p>
-        <h3 class="m3-h3s">Taken apart</h3><p class="m3-hook">Scroll down and the set comes apart: each piece says what it does against its netherite twin.</p>`}
-        <ul class="m3-pros"><li class="up"><span>Each piece</span>${esc(a.armor.short)}</li><li class="down"><span>Weakness</span>${esc(a.armor.weakShort)}</li></ul>
+        <h3 class="m3-h3s">Taken apart</h3>`}
+        ${m3Pros(a, N === 1)}<p class="m3-same">${esc(M3_SAME)}</p>
       </div>`).join('')}</div>
       <svg class="m3-lines" aria-hidden="true"></svg>
       <div class="m3-calls" aria-hidden="true"></div>
@@ -13888,18 +13789,23 @@ function m3StoryHtml(list) {
       ${N > 1 ? `<nav class="m3-rail" aria-label="The four sets">${list.map((a, k) => `<button type="button" style="--c:${a.color}"><span>${esc(a.name)}</span><i></i></button>`).join('')}</nav>` : ''}
       ${m3Controls('Motion', false)}
     </div>
-    <div class="m3-sr">${list.map(a => `<h3>${esc(a.name)}</h3><p>${esc(a.hook)}</p><ul>${M3_ORDER.map(g => `<li>${esc(m3PieceText(a, g))}</li>`).join('')}</ul>`).join('')}</div>
+    <div class="m3-sr">${list.map(a => `<h3>${esc(a.name)}</h3><p>${esc(N > 1 ? a.hook : m3ProsText(a, true))}</p>${N > 1 ? `<p>${esc(m3ProsText(a, false))}</p>` : ''}<p>${esc(M3_SAME)}</p><ul>${M3_ORDER.map(g => `<li>${esc(m3PieceText(a, g))}</li>`).join('')}</ul>`).join('')}</div>
   </section>`;
 }
+// a metal's ores (stone and deepslate) and what they drop, then its two blocks, in the game's slots (each says its
+// name on hover); the two groups wrap whole
+const m3Slot = k => `<span role="img" aria-label="${esc(ITEM_NAME[k])}">${slotHtml(k)}</span>`;
+const m3Family = a => `<span class="m3-family"><span class="m3-fam">${a.ores.map(m3Slot).join('')}<span class="arrow" aria-hidden="true">›</span>${m3Slot('raw_' + a.key)}</span><span class="m3-fam">${m3Slot('raw_' + a.key + '_block')}${m3Slot(a.key + '_block')}</span></span>`;
 function m3OresHtml(list) {
   const one = list.length === 1;
   return `<section class="m3-ores${one ? ' one' : ''}" aria-labelledby="h-m3-ores">
-    <div class="sec-head"><h2 id="h-m3-ores">${one ? 'Its ore, glowing' : 'Four ores, glowing'}</h2><p>As the game draws ${one ? 'it' : 'them'}: the rock and the metal lit by the cave, the metal's glow at full brightness, and the addon's own particles.</p></div>
+    <div class="sec-head"><h2 id="h-m3-ores">${one ? 'Its ore, glowing' : 'Four ores, glowing'}</h2><p>As the game draws ${one ? 'it' : 'them'}: the rock and the metal lit by the cave, the metal's glow at full brightness, and the addon's own particles. Mine ${one ? 'it' : 'them'} with a netherite pickaxe or a metal one (a diamond pickaxe gets nothing): Fortune gives more raw metal, Silk Touch the ore itself.</p></div>
     <div class="m3-ore-stage">
       <canvas class="m3-cv" aria-hidden="true"></canvas>
       <div class="m3-ore-grid">${list.map((a, i) => { const ore = MET3D.metal[a.key].ore.key, [story, rare] = M3_ORE_STORY[a.key]; return `<figure class="m3-ore" style="--c:${a.color}">
         <div class="m3-ore-view"></div>
         <figcaption><b>${esc(ITEM_NAME[ore])}</b><span class="m3-ore-where">${esc(a.where)} · ${esc(a.height)}</span><span class="m3-ore-story">${esc(story)}</span>
+        ${one ? `<span class="m3-ore-find">${esc(a.whereLong)}</span><span class="m3-ore-much"><span class="m3-k">How much</span>${esc(a.amount)}</span>` : ''}${m3Family(a)}
         <button type="button" class="m3-rare" data-m3-rare="${i}" aria-label="Play its rare moment now: ${esc(rare.toLowerCase())}"><i aria-hidden="true"></i>${esc(rare)}</button></figcaption>
       </figure>`; }).join('')}</div>
       ${m3Controls('The light on the ores')}
@@ -13933,7 +13839,6 @@ function m3Steps(a) {
     ['', at('armor.feet') + 'boots'], ['', at('weapon.mainhand') + 'sword']];
 }
 function m3SpawnPanel(a) {
-  const m = a.key, give = ['helmet', 'chestplate', 'leggings', 'boots', 'sword'];
   return `<div class="m3-cb"><p><b>Too long for the chat box.</b> The chat takes ${M3_CHAT} characters, so paste these into a command block and power it (a server needs <code>enable-command-block=true</code>). In chat, use the steps further down.</p>
       <div class="m3-cmd-c"><code>/give @s minecraft:command_block</code><button class="copy" type="button" data-cmd="/give @s minecraft:command_block" aria-label="Copy the command: a command block">Copy</button></div></div>
     <ul class="m3-cmds">${m3Summons(a).map(([id, title, what, cmd]) => `<li class="m3-cmd" data-kind="${id}">
@@ -13941,7 +13846,7 @@ function m3SpawnPanel(a) {
       <div class="m3-cmd-c"><code>${m3Code(cmd)}</code><button class="copy" type="button" data-cmd="${esc(cmd)}" aria-label="Copy the command: ${esc(title)}">Copy</button></div>
     </li>`).join('')}</ul>
     <details class="m3-give"><summary>In chat instead: the zombie, step by step</summary>${cmdPanel([[`Six short commands (stand next to it for the last five)`, m3Steps(a)]])}</details>
-    <details class="m3-give"><summary>Or give the set to yourself</summary>${cmdPanel([['The set and its sword', give.map(g => [ITEM_NAME[m + '_' + g], `/give @s smithborn_metals:${m}_${g}`])]])}</details>`;
+    <details class="m3-give"><summary>More commands: its gear, making it, finding it</summary>${cmdPanel(metalCommands(a))}</details>`;
 }
 function m3SpawnHtml(list) {
   const one = list.length === 1, a = list[0];
@@ -13952,6 +13857,11 @@ function m3SpawnHtml(list) {
       <figure class="m3-zombie"><canvas class="m3-cv" aria-hidden="true"></canvas><figcaption>The first command: a zombie in the set, its arms up the way zombies hold them.</figcaption></figure>
       <div class="m3-spawn-panel" id="m3-spawn-panel" ${one ? '' : `role="tabpanel" aria-labelledby="m3-tab-${a.key}"`}>${m3SpawnPanel(a)}</div>
     </div>
+    ${one ? '' : `<div class="m3-kit">
+      <div class="m3-room">${cmdPanel([['All four at once (worlds with the test room data pack)', [['Build the Metals test room', '/function metals:showroom']]]])}
+        ${MET.shots && MET.shots.four ? `<figure class="shot">${shotImg('four', 'In game: the Metals test room, a mannequin in each full set holding its sword and pickaxe, in front of the metals\' blocks', 960, 540)}<figcaption>In game: the room it builds, each full set with its sword and pickaxe, in front of its blocks.</figcaption></figure>` : ''}</div>
+      <div class="dl-row" data-dl><span class="lbl">Files</span><button type="button" class="btn" id="save-met-textures">Save the Metals textures (zip)</button><span class="dl-status" role="status" aria-live="polite"></span></div>
+    </div>`}
   </section>`;
 }
 // start the page's 3D parts once its HTML is in
